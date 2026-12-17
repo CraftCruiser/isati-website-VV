@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 coverage
+test-results
+playwright-report
+e2e/.data
 *.local
 
 # Editor directories and files
