@@ -83,7 +83,7 @@
 - [ ] **Données des autres** : changer l'identifiant dans une requête ne donne pas accès au compte ou aux preuves de quelqu'un d'autre
 - [ ] **Élévation de privilèges** : envoyer `roles`, `verified` ou `points_awarded` ne donne aucun droit ni aucun point
 - [ ] **Mise à jour des salles** : `POST /api/sync-rooms` doit refuser un appel anonyme. Le code ne vérifie pas la connexion pour l'instant.
-- [ ] **Domaines d'email** : le front accepte `univ-rennes1.fr` mais pas le back, il faut les rendre cohérents
+- [ ] **Domaines d'email** : le front accepte `univ-rennes1.fr` mais pas le back, montrer cet écart par un test
 - [ ] **Points attribués** : vérifier si un validateur peut donner plus de points que n'en vaut le défi, et si c'est voulu
 - [ ] **Fichiers envoyés** : `.exe` renommé en `.png`, taille maximale, accès aux fichiers protégés
 - [ ] **Injection de code (XSS)** : lien `javascript:` dans le menu ou dans une preuve

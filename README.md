@@ -40,6 +40,17 @@ La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [Doc
 
 Les tests de sécurité et de performance se font en local ou sur un serveur de test, **jamais sur isati.org**.
 
+## Bugs trouvés
+
+En écrivant les tests du front, nous avons trouvé des bugs sur le site :
+
+- une adresse email est refusée si son domaine contient des majuscules, alors que le back l'accepte ;
+- une erreur dans l'ordre des dates du WEI n'est pas signalée s'il manque la date du milieu ;
+- une preuve avec un lien en `http://` est envoyée, alors que le back n'accepte que `https://` ;
+- l'utilisateur est déconnecté si le serveur est en panne quand il ouvre le site.
+
+Nous ne les avons pas corrigés, car ce n'est pas le but du projet : nous cherchons à vérifier le site, pas à le modifier. Chaque bug a un test qui décrit le comportement attendu. Si le bug est corrigé un jour, ce test le signalera.
+
 ## Installation
 
 Il faut [Node.js](https://nodejs.org/) 24 ou plus récent.
@@ -74,7 +85,7 @@ Ils n'ont besoin ni du back ni du fichier `.env`.
 | `npm run test:coverage`                | Lance les tests et mesure la couverture du code |
 | `npx vitest run src/tests/integration` | Lance seulement les tests d'intégration         |
 
-Le résultat affiche 4 tests en « expected fail ». C'est normal : ils décrivent des bugs du site qui ne sont pas encore corrigés.
+Le résultat affiche 4 tests en « expected fail ». C'est normal : ils décrivent des [bugs du site](#bugs-trouvés) que nous avons laissés.
 
 ### Tests E2E
 
