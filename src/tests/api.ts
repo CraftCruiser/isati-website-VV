@@ -13,7 +13,7 @@ export function mockApi(routes: Record<string, unknown>) {
 }
 
 export function listOf(...items: unknown[]) {
-  return { page: 1, perPage: 1, totalItems: items.length, totalPages: 1, items };
+  return { page: 1, perPage: 1000, totalItems: items.length, totalPages: 1, items };
 }
 
 export function apiError(field: string, code: string, message = "") {

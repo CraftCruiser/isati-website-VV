@@ -94,6 +94,7 @@ export function makeUser(
     collectionId: "users",
     collectionName: "users",
     username: "corentin",
+    avatar: "avatar.png",
     school_year: "1",
     level: "ingenieur",
     ...overrides,
