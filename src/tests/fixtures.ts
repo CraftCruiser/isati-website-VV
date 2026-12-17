@@ -6,6 +6,7 @@ import type {
 } from "@/shared/types/pocketbase-types";
 import type {
   ChallengeWithRelations,
+  ParticipationWithTeam,
   TeamScore,
   UserWithRoles,
   ValidationWithRelations,
@@ -97,4 +98,18 @@ export function makeUser(
     level: "ingenieur",
     ...overrides,
   } as unknown as UserWithRoles;
+}
+
+export function makeParticipation(
+  overrides: Partial<ParticipationWithTeam> = {},
+): ParticipationWithTeam {
+  return {
+    id: "participation1",
+    wei: "wei1",
+    user: "user1",
+    team: "equipe1",
+    role: "student",
+    state: "assigned",
+    ...overrides,
+  } as unknown as ParticipationWithTeam;
 }
