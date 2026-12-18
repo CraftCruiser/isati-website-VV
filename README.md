@@ -100,7 +100,7 @@ Le résultat affiche 4 tests en « expected fail ». C'est normal : ils décrive
 À préparer une seule fois :
 
 1. Placer `isati-backend-VV` à côté de ce dépôt.
-2. Télécharger [PocketBase 0.39.11](https://github.com/pocketbase/pocketbase/releases/tag/v0.39.11) et mettre l'exécutable dans `isati-backend-VV`.
+2. Télécharger [PocketBase 0.43.X](https://github.com/pocketbase/pocketbase/releases?q=v0.43) et mettre l'exécutable dans `isati-backend-VV`.
 3. Installer [Mailpit](https://mailpit.axllent.org/docs/install/), qui reçoit les mails de test. Sous Windows : `winget install axllent.mailpit`, puis ouvrir un nouveau terminal.
 4. Installer le navigateur de test : `npx playwright install chromium`.
 
