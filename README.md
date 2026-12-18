@@ -7,7 +7,7 @@ Ce dépôt est un fork du [site du BDE ISATI](https://github.com/BDE-ISATI/isati
 
 ## Le projet
 
-Le site présente la vie de l'association et gère surtout le **WEI** (week-end d'intégration). Les étudiants s'y inscrivent, relèvent des défis et envoient des preuves. Des validateurs acceptent ou refusent ces preuves, et les points obtenus font évoluer le classement des équipes.
+Le site présente la vie de l'association et gère surtout le **WEI** (week-end d'intégration). Les étudiants s'y inscrivent, relèvent des défis et envoient des preuves. Des validateurs acceptent ou refusent ces preuves, et les points obtenus font évoluer le classement des équipes. Il affiche aussi l'état des salles de l'ESIR et l'organigramme du BDE.
 
 Il est séparé en deux dépôts :
 
@@ -18,7 +18,7 @@ Il est séparé en deux dépôts :
 
 ## Les tests
 
-La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [Documents/test.md](Documents/test.md).
+La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [docs/test.md](docs/test.md).
 
 ### Front
 
@@ -31,20 +31,27 @@ La liste complète, avec ce qui est fait et ce qui reste à faire, est dans [Doc
 
 ### Back
 
-| Type        | Ce que l'on veut vérifier                                                        | Outils                          | État    |
-| ----------- | -------------------------------------------------------------------------------- | ------------------------------- | ------- |
-| Unitaire    | Les calculs isolés : état des salles, délai entre deux changements de pseudo     | Vitest                          | À faire |
-| Intégration | Les règles du serveur : comptes, permissions, inscription au WEI, preuves, mails | Vitest, SDK PocketBase, Mailpit | À faire |
-| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas             | Vitest, OWASP ZAP               | À faire |
-| Performance | Le serveur tient la charge quand tout le monde se connecte pendant le WEI        | k6, Lighthouse                  | À faire |
+Ces tests sont dans le dépôt [isati-backend-VV](https://github.com/CraftCruiser/isati-backend-VV).
 
-Les tests de sécurité et de performance se font en local ou sur un serveur de test, **jamais sur isati.org**.
+| Type        | Ce que l'on veut vérifier                                                              | Outils                          | État            |
+| ----------- | -------------------------------------------------------------------------------------- | ------------------------------- | --------------- |
+| Unitaire    | Les calculs isolés : horaires des salles, délai entre deux changements de pseudo       | Vitest                          | Fait (89 tests) |
+| Intégration | Les règles du serveur : comptes, mails, salles, organigramme, WEI, tâches automatiques | Vitest, SDK PocketBase, Mailpit | Fait (42 tests) |
+| Sécurité    | Un utilisateur ne peut ni lire ni modifier ce qui ne le concerne pas                   | Vitest, SDK PocketBase          | Fait (28 tests) |
+
+### Serveur de test
+
+| Type        | Ce que l'on veut vérifier                                                 | Outils         | État    |
+| ----------- | ------------------------------------------------------------------------- | -------------- | ------- |
+| Performance | Le serveur tient la charge quand tout le monde se connecte pendant le WEI | k6, Lighthouse | À faire |
+
+Les tests de sécurité et de performance ne se font **jamais sur isati.org**.
 
 ## Bugs trouvés
 
 En écrivant les tests du front, nous avons trouvé des bugs sur le site :
 
-- une adresse email est refusée si son domaine contient des majuscules, alors que le back l'accepte ;
+- une adresse email est refusée si son domaine contient des majuscules, alors qu'elles ne comptent pas dans un domaine (le back la refuse aussi) ;
 - une erreur dans l'ordre des dates du WEI n'est pas signalée s'il manque la date du milieu ;
 - une preuve avec un lien en `http://` est envoyée, alors que le back n'accepte que `https://` ;
 - l'utilisateur est déconnecté si le serveur est en panne quand il ouvre le site.
@@ -120,7 +127,7 @@ src/
 ├── shared/              code partagé
 └── tests/               outils communs et tests d'intégration
 e2e/                     parcours E2E et données de test
-Documents/test.md        liste des tests
+docs/test.md             liste des tests
 ```
 
 Les tests unitaires et de composants sont à côté du fichier qu'ils testent : `dates.ts` et `dates.test.ts`.
