@@ -1,6 +1,7 @@
 <div align="center">
   <img src="images/logo.png" alt="Logo ISATI" width="160">
   <h1>Site ISATI : projet V&V</h1>
+  <h3>Binôme : Victor Dessaigne et Corentin Dubus</h3>
 </div>
 
 Ce dépôt est un fork du [site du BDE ISATI](https://github.com/BDE-ISATI/isati-website), l'association étudiante de l'ESIR. Nous l'utilisons pour notre projet de validation et vérification : le but est d'ajouter des tests à un site qui n'en avait aucun.
